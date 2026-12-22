@@ -53,26 +53,42 @@ def delete_vendor(vendors, name):
     for vendor in vendors:
         if vendor["name"] == name:
             vendors.remove(vendor)
-
-def update_vendor(vendors, old_name, new_name, new_foodtype, new_pitch_location):
-    if new_name == "" or new_foodtype == "" or new_pitch_location == "":
-       print("Fill in all fields")
-       return False
-   
+            save_vendors(vendors)
+            print("Vendor has been deleted")
+            break
+        else: print("Vendor not found")
+        
+def update_vendor(vendors, old_name):
+    old_name = input("Enter vendor name: ")
+    new_name = input("Enter new vendor name: ")
+    new_foodtype = input("Enter new foodtype: ")
+    new_pitch_location = input("Enter new pitch location: ")
+    
     for vendor in vendors:
         if vendor["name"] == old_name:
            vendor["name"] = new_name
            vendor["foodtype"] = new_foodtype
            vendor["pitch_location"] = new_pitch_location
-           return True
-       
-    return False
+        save_vendors(vendors)
+        print("Vendor updated")
+        break
+    else:
+        print("Vendor not found")
+        
         
 
 def user_input(choice, vendors, running):
     if choice == "5":
-        exit_program()
         return False
+    elif choice == "1":
+        add_vendor(vendors)
+    elif choice == "2":
+        view_vendors(vendors)
+    elif choice == "3":
+        update_vendor(vendors)
+    elif choice == "4":
+        delete_vendor(vendors)
+    return running 
 
 def exit_program():
     print("Done!")
