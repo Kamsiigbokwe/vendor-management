@@ -15,18 +15,23 @@ def view_vendors(vendors):
     return vendors
 
 def save_vendors(vendors, filename):
-    pass
-    #with open(filename,"w") as file:
-     #   file.write("name,foodtype,pitch_location\n")
+
+    with open(filename,"w") as file:
+        file.write("name,foodtype,pitch_location\n")
         
-       # for vendor in vendors:
-         #   line=(f'{vendor["name"]},'
-                #  f'{vendor["foodtype"]},'
-                 # f'{vendor["pitch_location"]}\n')
-            #file.write(line)
+        for vendor in vendors:
+            line=(f'{vendor["name"]},'
+                  f'{vendor["foodtype"]},'
+                  f'{vendor["pitch_location"]}\n')
+            file.write(line)
             
 def load_vendors(filename):
-    pass
+    vendors=[]
+    with open("vendors.csv", "r")as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            vendors.append(row)
+        return vendors
 
 def delete_vendor(vendors, name):
     pass
