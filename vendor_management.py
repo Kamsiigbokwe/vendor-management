@@ -49,6 +49,7 @@ def load_vendors(filename):
         return vendors
 
 def delete_vendor(vendors, name):   
+    name = input("Enter vendor name to delete: ")
     for vendor in vendors:
         if vendor["name"] == name:
             vendors.remove(vendor)
