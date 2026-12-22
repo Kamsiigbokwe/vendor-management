@@ -47,8 +47,10 @@ def update_vendor(vendors, old_name, new_name, new_foodtype, new_pitch_location)
         
 
 def user_input(choice, vendors, running):
-    pass
+    if choice == "5":
+        exit_program()
+        return False
 
 def exit_program():
-    pass
+    print("Done!")
 
