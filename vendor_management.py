@@ -1,6 +1,10 @@
 import csv
 
 def add_vendor(vendors, name, foodtype, pitch_location):
+    name = input("Enter vendor name: ")
+    foodtype = input("Enter the food type: ")
+    pitch_location = input("Enter the pitch location: ")
+    
     if name == "" or foodtype == "" or pitch_location == "" :
         print("No vendor found")
         return False
@@ -12,6 +16,7 @@ def add_vendor(vendors, name, foodtype, pitch_location):
         "pitch_location": pitch_location
     }
     vendors.append(vendor_details)
+    save_vendors(vendors)
     
 
 def view_vendors(vendors):
