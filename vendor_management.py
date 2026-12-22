@@ -38,8 +38,13 @@ def delete_vendor(vendors, name):
         if vendor["name"] == name:
             vendors.remove(vendor)
 
-def update_vendor(vendors, name):
-    pass
+def update_vendor(vendors, old_name, new_name, new_foodtype, new_pitch_location):
+    for vendor in vendors:
+        if vendor["name"] == old_name:
+           vendor["name"] = new_name
+           vendor["foodtype"] = new_foodtype
+           vendor["pitch_location"] = new_pitch_location
+        
 
 def user_input(choice, vendors, running):
     pass
