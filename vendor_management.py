@@ -34,7 +34,9 @@ def load_vendors(filename):
         return vendors
 
 def delete_vendor(vendors, name):
-    pass
+    for vendor in vendors:
+        if vendor["name"] == name:
+            vendors.remove(vendor)
 
 def update_vendor(vendors, name):
     pass
