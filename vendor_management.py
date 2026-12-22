@@ -1,8 +1,11 @@
 import csv
 
 def add_vendor(vendors, name, foodtype, pitch_location):
-    
-    
+    if name == "" or foodtype == "" or pitch_location == "" :
+        print("No vendor found")
+        return False
+        
+        
     vendor_details = {
         "name": name,
         "foodtype": foodtype,
@@ -12,6 +15,9 @@ def add_vendor(vendors, name, foodtype, pitch_location):
     
 
 def view_vendors(vendors):
+    if vendors is None:
+        print("No vendor found")
+        return False
     return vendors
 
 def save_vendors(vendors, filename):
@@ -33,17 +39,24 @@ def load_vendors(filename):
             vendors.append(row)
         return vendors
 
-def delete_vendor(vendors, name):
+def delete_vendor(vendors, name):   
     for vendor in vendors:
         if vendor["name"] == name:
             vendors.remove(vendor)
 
 def update_vendor(vendors, old_name, new_name, new_foodtype, new_pitch_location):
+    if new_name == "" or new_foodtype == "" or new_pitch_location == "":
+       print("Fill in all fields")
+       return False
+   
     for vendor in vendors:
         if vendor["name"] == old_name:
            vendor["name"] = new_name
            vendor["foodtype"] = new_foodtype
            vendor["pitch_location"] = new_pitch_location
+           return True
+       
+    return False
         
 
 def user_input(choice, vendors, running):
