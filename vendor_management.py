@@ -20,10 +20,14 @@ def add_vendor(vendors, name, foodtype, pitch_location):
     
 
 def view_vendors(vendors):
-    if vendors is None:
-        print("No vendor found")
-        return False
-    return vendors
+    try:
+        with open("vendors.csv","r") as file:
+           reader = csv.DictReader(file)
+           for row in reader:
+            print(row)
+    except FileNotFoundError:
+        print("File not found")
+    
 
 def save_vendors(vendors, filename):
 
